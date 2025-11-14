@@ -1,45 +1,94 @@
 /**
- * カスタムスタイル
- * 主なスタイリングはTailwind CSSで行っているため、
- * ここには補足的なスタイルのみを記述
+ * スタイルシート - デザインコンセプト: 「フォーカスと透明性」
+ * 視覚的なノイズを排除し、コンテンツと機能性が自然に浮かび上がるデザイン
  */
 
-/* スムーズスクロール */
+/* ===== ベーススタイル ===== */
 html {
     scroll-behavior: smooth;
+    font-size: 16px;
 }
 
-/* フォーカス時のアウトライン */
+body {
+    line-height: 1.6;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #1f2937; /* グレー900 */
+    background-color: #fafafa; /* 極めて淡いグレー */
+}
+
+/* ===== タイポグラフィ階層 ===== */
+/* 大: h1, 主要見出し */
+.text-large {
+    font-size: 1.875rem; /* 30px */
+    line-height: 1.6;
+    font-weight: 600;
+}
+
+/* 中: h2, 本文 */
+.text-medium {
+    font-size: 1rem; /* 16px */
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+/* 小: ラベル、補助テキスト */
+.text-small {
+    font-size: 0.875rem; /* 14px */
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+/* キャプション: メタ情報 */
+.text-caption {
+    font-size: 0.75rem; /* 12px */
+    line-height: 1.6;
+    font-weight: 400;
+    color: #6b7280; /* グレー500 */
+}
+
+/* ===== フォーカススタイル（アクセシビリティ） ===== */
 *:focus {
     outline: none;
 }
 
-/* テキストエリアのリサイズ */
+*:focus-visible {
+    outline: 2px solid #db2777; /* ピンク600 - ブランドカラー（WCAG AA準拠） */
+    outline-offset: 2px;
+}
+
+/* ===== ボタンスタイル（フラットデザイン） ===== */
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ===== テキストエリア ===== */
 textarea {
     resize: vertical;
     min-height: 60px;
+    line-height: 1.6;
 }
 
-/* カスタムスクロールバー（Chrome/Safari） */
+/* ===== カスタムスクロールバー ===== */
 ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-    background: #f1f1f1;
+    background: #f3f4f6; /* グレー100 */
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #888;
+    background: #d1d5db; /* グレー300 */
     border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #555;
+    background: #9ca3af; /* グレー400 */
 }
 
-/* ローディングアニメーション */
+/* ===== アニメーション ===== */
 @keyframes spin {
     to {
         transform: rotate(360deg);
@@ -50,7 +99,6 @@ textarea {
     animation: spin 1s linear infinite;
 }
 
-/* フェードインアニメーション */
 @keyframes fadeIn {
     from {
         opacity: 0;
@@ -66,7 +114,7 @@ textarea {
     animation: fadeIn 0.3s ease-in;
 }
 
-/* プリント時のスタイル */
+/* ===== プリントスタイル ===== */
 @media print {
     header, footer, #generateForm, #loading {
         display: none !important;
@@ -76,7 +124,20 @@ textarea {
         display: none !important;
     }
 
-    .bg-white {
+    body {
         background: white !important;
     }
+}
+
+/* ===== ユーティリティクラス ===== */
+.shadow-subtle {
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+}
+
+.shadow-card {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+.transition-smooth {
+    transition: all 0.2s ease;
 }
