@@ -1,0 +1,82 @@
+/**
+ * カスタムスタイル
+ * 主なスタイリングはTailwind CSSで行っているため、
+ * ここには補足的なスタイルのみを記述
+ */
+
+/* スムーズスクロール */
+html {
+    scroll-behavior: smooth;
+}
+
+/* フォーカス時のアウトライン */
+*:focus {
+    outline: none;
+}
+
+/* テキストエリアのリサイズ */
+textarea {
+    resize: vertical;
+    min-height: 60px;
+}
+
+/* カスタムスクロールバー（Chrome/Safari） */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* ローディングアニメーション */
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-spin {
+    animation: spin 1s linear infinite;
+}
+
+/* フェードインアニメーション */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease-in;
+}
+
+/* プリント時のスタイル */
+@media print {
+    header, footer, #generateForm, #loading {
+        display: none !important;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .bg-white {
+        background: white !important;
+    }
+}

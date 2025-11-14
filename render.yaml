@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: style-title-generator
+    env: python
+    region: singapore
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: MAX_SCRAPING_PAGES
+        value: 5
+      - key: SCRAPING_DELAY
+        value: 1.0
+      - key: REQUEST_TIMEOUT
+        value: 10
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DEBUG
+        value: False
+      - key: LOG_LEVEL
+        value: INFO

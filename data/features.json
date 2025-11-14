@@ -1,0 +1,26 @@
+{
+  "version": "1.0",
+  "last_updated": "2025-01-15T00:00:00Z",
+  "features": [
+    {
+      "id": "ftr_20250115_001",
+      "name": "小顔特集",
+      "keyword": "小顔",
+      "gender": "ladies",
+      "condition": "スタイル名に『小顔』という文言を入れること。小顔効果を強調する表現を使用すること。",
+      "enabled": true,
+      "created_at": "2025-01-15T00:00:00Z",
+      "updated_at": "2025-01-15T00:00:00Z"
+    },
+    {
+      "id": "ftr_20250115_002",
+      "name": "韓国風特集",
+      "keyword": "韓国風",
+      "gender": "both",
+      "condition": "韓国風の特徴（透明感、くびれ、ヨシンモリなど）を強調すること。",
+      "enabled": true,
+      "created_at": "2025-01-15T00:00:00Z",
+      "updated_at": "2025-01-15T00:00:00Z"
+    }
+  ]
+}
