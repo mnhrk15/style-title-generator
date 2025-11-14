@@ -59,7 +59,7 @@ ADMIN_PASSWORD=your_admin_password
 ### 5. アプリケーションの起動
 
 ```bash
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
 ブラウザで http://localhost:8000 にアクセスしてください。
