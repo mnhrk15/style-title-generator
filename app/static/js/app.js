@@ -81,14 +81,14 @@ function updateFeatureKeywordsDisplay() {
 
     container.innerHTML = `
         <div>
-            <label class="block text-sm font-medium text-gray-700 mb-2">
+            <label class="block text-small font-medium text-gray-900 mb-3">
                 特集キーワード
             </label>
-            <div class="flex flex-wrap gap-2">
+            <div class="flex flex-wrap gap-3">
                 ${filtered.map(f => `
                     <button
                         type="button"
-                        class="feature-keyword-btn px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm hover:bg-purple-200 transition duration-200"
+                        class="feature-keyword-btn px-4 py-2 bg-gray-100 text-gray-900 rounded-md text-small hover:bg-gray-200 transition-smooth font-medium"
                         data-keyword="${f.keyword}"
                         data-gender="${f.gender}"
                     >
@@ -218,27 +218,27 @@ function renderTemplates() {
  */
 function createTemplateCard(template, index) {
     return `
-        <div class="bg-white shadow rounded-lg p-6 fade-in">
-            <div class="flex justify-between items-center mb-4">
-                <h3 class="text-lg font-semibold">テンプレート #${index}</h3>
-                <button class="copy-card-btn px-3 py-1 bg-green-500 text-white rounded hover:bg-green-600 transition duration-200 text-sm">
-                    📋 カードごとコピー
+        <div class="bg-white rounded-lg p-8 sm:p-10 fade-in shadow-card">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-lg font-semibold text-gray-900">テンプレート #${index}</h3>
+                <button class="copy-card-btn px-4 py-2 bg-gray-100 text-gray-900 rounded-md hover:bg-gray-200 transition-smooth text-small font-medium">
+                    カードごとコピー
                 </button>
             </div>
 
-            <div class="space-y-4">
+            <div class="space-y-6">
                 <!-- タイトル -->
                 <div>
-                    <div class="flex justify-between items-center mb-2">
-                        <label class="block text-sm font-medium text-gray-700">
-                            タイトル <span class="text-gray-500">(${template.title.length}/30)</span>
+                    <div class="flex justify-between items-center mb-3">
+                        <label class="block text-small font-medium text-gray-900">
+                            タイトル <span class="text-caption text-gray-500">(${template.title.length}/30)</span>
                         </label>
-                        <button class="copy-field-btn text-blue-600 hover:text-blue-800 text-sm" data-text="${escapeHtml(template.title)}">
-                            📋 コピー
+                        <button class="copy-field-btn text-brand hover:text-brand-hover text-small font-medium transition-smooth" data-text="${escapeHtml(template.title)}">
+                            コピー
                         </button>
                     </div>
                     <textarea
-                        class="w-full px-3 py-2 border border-gray-300 rounded-md resize-y"
+                        class="w-full px-4 py-3 border border-gray-200 rounded-md resize-y text-medium bg-white"
                         rows="2"
                         readonly
                     >${template.title}</textarea>
@@ -246,16 +246,16 @@ function createTemplateCard(template, index) {
 
                 <!-- メニュー -->
                 <div>
-                    <div class="flex justify-between items-center mb-2">
-                        <label class="block text-sm font-medium text-gray-700">
-                            メニュー <span class="text-gray-500">(${template.menu.length}/50)</span>
+                    <div class="flex justify-between items-center mb-3">
+                        <label class="block text-small font-medium text-gray-900">
+                            メニュー <span class="text-caption text-gray-500">(${template.menu.length}/50)</span>
                         </label>
-                        <button class="copy-field-btn text-blue-600 hover:text-blue-800 text-sm" data-text="${escapeHtml(template.menu)}">
-                            📋 コピー
+                        <button class="copy-field-btn text-brand hover:text-brand-hover text-small font-medium transition-smooth" data-text="${escapeHtml(template.menu)}">
+                            コピー
                         </button>
                     </div>
                     <textarea
-                        class="w-full px-3 py-2 border border-gray-300 rounded-md resize-y"
+                        class="w-full px-4 py-3 border border-gray-200 rounded-md resize-y text-medium bg-white"
                         rows="2"
                         readonly
                     >${template.menu}</textarea>
@@ -263,16 +263,16 @@ function createTemplateCard(template, index) {
 
                 <!-- コメント -->
                 <div>
-                    <div class="flex justify-between items-center mb-2">
-                        <label class="block text-sm font-medium text-gray-700">
-                            コメント <span class="text-gray-500">(${template.comment.length}/120)</span>
+                    <div class="flex justify-between items-center mb-3">
+                        <label class="block text-small font-medium text-gray-900">
+                            コメント <span class="text-caption text-gray-500">(${template.comment.length}/120)</span>
                         </label>
-                        <button class="copy-field-btn text-blue-600 hover:text-blue-800 text-sm" data-text="${escapeHtml(template.comment)}">
-                            📋 コピー
+                        <button class="copy-field-btn text-brand hover:text-brand-hover text-small font-medium transition-smooth" data-text="${escapeHtml(template.comment)}">
+                            コピー
                         </button>
                     </div>
                     <textarea
-                        class="w-full px-3 py-2 border border-gray-300 rounded-md resize-y"
+                        class="w-full px-4 py-3 border border-gray-200 rounded-md resize-y text-medium bg-white"
                         rows="3"
                         readonly
                     >${template.comment}</textarea>
@@ -280,17 +280,17 @@ function createTemplateCard(template, index) {
 
                 <!-- ハッシュタグ -->
                 <div>
-                    <div class="flex justify-between items-center mb-2">
-                        <label class="block text-sm font-medium text-gray-700">
-                            ハッシュタグ <span class="text-gray-500">(${template.hashtag.length}個)</span>
+                    <div class="flex justify-between items-center mb-3">
+                        <label class="block text-small font-medium text-gray-900">
+                            ハッシュタグ <span class="text-caption text-gray-500">(${template.hashtag.length}個)</span>
                         </label>
-                        <button class="copy-field-btn text-blue-600 hover:text-blue-800 text-sm" data-text="${escapeHtml(template.hashtag.map(t => '#' + t).join(' '))}">
-                            📋 コピー
+                        <button class="copy-field-btn text-brand hover:text-brand-hover text-small font-medium transition-smooth" data-text="${escapeHtml(template.hashtag.map(t => '#' + t).join(' '))}">
+                            コピー
                         </button>
                     </div>
                     <div class="flex flex-wrap gap-2">
                         ${template.hashtag.map(tag => `
-                            <span class="px-2 py-1 bg-blue-100 text-blue-800 rounded text-sm">
+                            <span class="px-3 py-1 bg-gray-100 text-gray-900 rounded-md text-small">
                                 #${tag}
                             </span>
                         `).join('')}
@@ -321,7 +321,7 @@ function renderPagination() {
     container.innerHTML = `
         <div class="flex gap-2">
             <button
-                class="px-3 py-1 border rounded ${state.currentPage === 1 ? 'opacity-50 cursor-not-allowed' : 'hover:bg-gray-100'}"
+                class="px-4 py-2 border border-gray-200 rounded-md text-small font-medium ${state.currentPage === 1 ? 'opacity-50 cursor-not-allowed text-gray-400' : 'text-gray-900 hover:bg-gray-100 transition-smooth'}"
                 ${state.currentPage === 1 ? 'disabled' : ''}
                 onclick="changePage(${state.currentPage - 1})"
             >
@@ -330,7 +330,7 @@ function renderPagination() {
 
             ${pages.map(page => `
                 <button
-                    class="px-3 py-1 border rounded ${page === state.currentPage ? 'bg-blue-600 text-white' : 'hover:bg-gray-100'}"
+                    class="px-4 py-2 border rounded-md text-small font-medium transition-smooth ${page === state.currentPage ? 'bg-brand text-white border-brand' : 'border-gray-200 text-gray-900 hover:bg-gray-100'}"
                     onclick="changePage(${page})"
                 >
                     ${page}
@@ -338,7 +338,7 @@ function renderPagination() {
             `).join('')}
 
             <button
-                class="px-3 py-1 border rounded ${state.currentPage === totalPages ? 'opacity-50 cursor-not-allowed' : 'hover:bg-gray-100'}"
+                class="px-4 py-2 border border-gray-200 rounded-md text-small font-medium ${state.currentPage === totalPages ? 'opacity-50 cursor-not-allowed text-gray-400' : 'text-gray-900 hover:bg-gray-100 transition-smooth'}"
                 ${state.currentPage === totalPages ? 'disabled' : ''}
                 onclick="changePage(${state.currentPage + 1})"
             >
@@ -481,7 +481,7 @@ function downloadFile(content, filename, mimeType) {
  */
 function showToast(message) {
     const toast = document.createElement('div');
-    toast.className = 'fixed bottom-4 right-4 bg-gray-800 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+    toast.className = 'fixed bottom-6 right-6 bg-gray-900 text-white px-6 py-4 rounded-md shadow-card z-50 text-small fade-in';
     toast.textContent = message;
     document.body.appendChild(toast);
 

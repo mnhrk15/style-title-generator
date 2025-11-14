@@ -5,49 +5,55 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ヘアスタイルタイトルジェネレーター</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        .fade-in {
-            animation: fadeIn 0.3s ease-in;
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            DEFAULT: '#db2777',
+                            hover: '#be185d',
+                        }
+                    }
+                }
+            }
         }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-    </style>
+    </script>
 </head>
-<body class="bg-gray-50">
+<body class="bg-[#fafafa] text-gray-900">
     <!-- ヘッダー -->
-    <header class="bg-white shadow">
-        <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-            <h1 class="text-3xl font-bold text-gray-900">
-                🎨 ヘアスタイルタイトルジェネレーター
+    <header class="bg-white border-b border-gray-100">
+        <div class="max-w-5xl mx-auto py-12 px-6 sm:px-8 lg:px-12">
+            <h1 class="text-large text-gray-900 mb-3">
+                ヘアスタイルタイトルジェネレーター
             </h1>
-            <p class="mt-2 text-sm text-gray-600">
+            <p class="text-small text-gray-600">
                 AIがヘアサロンのマーケティング用テンプレートを自動生成します
             </p>
         </div>
     </header>
 
     <!-- メインコンテンツ -->
-    <main class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+    <main class="max-w-5xl mx-auto py-12 px-6 sm:px-8 lg:px-12">
         <!-- 入力フォーム -->
-        <div class="bg-white shadow rounded-lg p-6 mb-6">
-            <h2 class="text-xl font-semibold mb-4">生成設定</h2>
+        <div class="bg-white rounded-lg p-8 sm:p-12 mb-16 shadow-card">
+            <h2 class="text-xl font-semibold mb-8 text-gray-900">生成設定</h2>
 
             <!-- 特集キーワードボタン -->
-            <div id="featureKeywords" class="mb-6"></div>
+            <div id="featureKeywords" class="mb-8"></div>
 
-            <form id="generateForm" class="space-y-4">
+            <form id="generateForm" class="space-y-8">
                 <!-- キーワード入力 -->
                 <div>
-                    <label for="keyword" class="block text-sm font-medium text-gray-700 mb-2">
+                    <label for="keyword" class="block text-small font-medium text-gray-900 mb-3">
                         キーワード <span class="text-red-500">*</span>
                     </label>
                     <input
                         type="text"
                         id="keyword"
                         name="keyword"
-                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        class="w-full px-4 py-3 border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-brand text-medium transition-smooth bg-white"
                         placeholder="例: 小顔、韓国風、ツーブロック"
                         required
                     />
@@ -55,30 +61,30 @@
 
                 <!-- 性別選択 -->
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                    <label class="block text-small font-medium text-gray-900 mb-3">
                         性別 <span class="text-red-500">*</span>
                     </label>
-                    <div class="flex gap-4">
-                        <label class="inline-flex items-center">
-                            <input type="radio" name="gender" value="ladies" checked class="form-radio text-blue-600" />
-                            <span class="ml-2">レディース</span>
+                    <div class="flex gap-6">
+                        <label class="inline-flex items-center cursor-pointer">
+                            <input type="radio" name="gender" value="ladies" checked class="w-4 h-4 text-brand border-gray-300 focus:ring-brand" />
+                            <span class="ml-3 text-medium text-gray-900">レディース</span>
                         </label>
-                        <label class="inline-flex items-center">
-                            <input type="radio" name="gender" value="mens" class="form-radio text-blue-600" />
-                            <span class="ml-2">メンズ</span>
+                        <label class="inline-flex items-center cursor-pointer">
+                            <input type="radio" name="gender" value="mens" class="w-4 h-4 text-brand border-gray-300 focus:ring-brand" />
+                            <span class="ml-3 text-medium text-gray-900">メンズ</span>
                         </label>
                     </div>
                 </div>
 
                 <!-- 季節選択 -->
                 <div>
-                    <label for="season" class="block text-sm font-medium text-gray-700 mb-2">
+                    <label for="season" class="block text-small font-medium text-gray-900 mb-3">
                         季節（オプション）
                     </label>
                     <select
                         id="season"
                         name="season"
-                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        class="w-full px-4 py-3 border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-brand text-medium transition-smooth bg-white"
                     >
                         <option value="">指定なし</option>
                         <option value="spring">春</option>
@@ -92,7 +98,7 @@
 
                 <!-- 生成数 -->
                 <div>
-                    <label for="count" class="block text-sm font-medium text-gray-700 mb-2">
+                    <label for="count" class="block text-small font-medium text-gray-900 mb-3">
                         生成数
                     </label>
                     <input
@@ -102,30 +108,30 @@
                         min="1"
                         max="50"
                         value="20"
-                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        class="w-full px-4 py-3 border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-brand text-medium transition-smooth bg-white"
                     />
-                    <p class="mt-1 text-sm text-gray-500">1〜50件まで指定可能</p>
+                    <p class="mt-2 text-caption text-gray-500">1〜50件まで指定可能</p>
                 </div>
 
                 <!-- 生成ボタン -->
                 <button
                     type="submit"
                     id="generateBtn"
-                    class="w-full bg-blue-600 text-white py-3 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200 font-semibold"
+                    class="w-full bg-brand text-white py-4 px-6 rounded-md hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-brand transition-smooth font-semibold text-medium"
                 >
-                    🚀 生成開始
+                    生成開始
                 </button>
             </form>
         </div>
 
         <!-- ローディング -->
-        <div id="loading" class="hidden bg-white shadow rounded-lg p-6 mb-6">
+        <div id="loading" class="hidden bg-white rounded-lg p-12 mb-16 shadow-card">
             <div class="flex flex-col items-center justify-center py-8">
-                <div class="animate-spin rounded-full h-16 w-16 border-b-2 border-blue-600 mb-4"></div>
-                <p id="loadingStatus" class="text-center text-gray-600 font-medium"></p>
-                <div class="w-full max-w-md mt-4">
-                    <div class="bg-gray-200 rounded-full h-2">
-                        <div id="progressBar" class="bg-blue-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                <div class="animate-spin rounded-full h-16 w-16 border-b-2 border-brand mb-6"></div>
+                <p id="loadingStatus" class="text-center text-gray-600 text-medium font-medium mb-6"></p>
+                <div class="w-full max-w-md">
+                    <div class="bg-gray-100 rounded-full h-2">
+                        <div id="progressBar" class="bg-brand h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
                     </div>
                 </div>
             </div>
@@ -134,30 +140,30 @@
         <!-- 結果表示 -->
         <div id="results" class="hidden">
             <!-- エクスポートボタン -->
-            <div class="mb-4 flex flex-wrap gap-2">
-                <button id="copyAllBtn" class="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition duration-200">
-                    📋 全件コピー
+            <div class="mb-8 flex flex-wrap gap-3">
+                <button id="copyAllBtn" class="px-5 py-3 bg-gray-100 text-gray-900 rounded-md hover:bg-gray-200 transition-smooth text-small font-medium">
+                    全件コピー
                 </button>
-                <button id="exportCsvBtn" class="px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700 transition duration-200">
-                    📊 CSV出力
+                <button id="exportCsvBtn" class="px-5 py-3 bg-gray-100 text-gray-900 rounded-md hover:bg-gray-200 transition-smooth text-small font-medium">
+                    CSV出力
                 </button>
-                <button id="exportTxtBtn" class="px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700 transition duration-200">
-                    📄 TXT出力
+                <button id="exportTxtBtn" class="px-5 py-3 bg-gray-100 text-gray-900 rounded-md hover:bg-gray-200 transition-smooth text-small font-medium">
+                    TXT出力
                 </button>
             </div>
 
             <!-- テンプレートカード -->
-            <div id="templateCards" class="space-y-4"></div>
+            <div id="templateCards" class="space-y-8"></div>
 
             <!-- ページネーション -->
-            <div id="pagination" class="mt-6 flex justify-center"></div>
+            <div id="pagination" class="mt-12 flex justify-center"></div>
         </div>
     </main>
 
     <!-- フッター -->
-    <footer class="bg-white shadow mt-8">
-        <div class="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8">
-            <p class="text-center text-sm text-gray-500">
+    <footer class="bg-white border-t border-gray-100 mt-16">
+        <div class="max-w-5xl mx-auto py-8 px-6 sm:px-8 lg:px-12">
+            <p class="text-center text-caption text-gray-500">
                 © 2025 ヘアスタイルタイトルジェネレーター. Powered by Google Gemini AI.
             </p>
         </div>
