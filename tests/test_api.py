@@ -5,6 +5,7 @@ API エンドポイントのテスト
 import pytest
 from fastapi.testclient import TestClient
 from app.main import app
+from app.core.config import settings
 
 client = TestClient(app)
 
@@ -18,9 +19,31 @@ def test_health_check():
     assert "version" in data
 
 
-def test_get_features():
-    """特集キーワード一覧取得のテスト"""
+def test_get_features_without_auth():
+    """特集キーワード一覧取得のテスト（認証なし）"""
     response = client.get("/admin/features")
+    assert response.status_code == 401
+    data = response.json()
+    assert data["detail"] == "Not authenticated"
+
+
+def test_get_features_with_wrong_auth():
+    """特集キーワード一覧取得のテスト（誤った認証情報）"""
+    response = client.get(
+        "/admin/features",
+        auth=("wrong_user", "wrong_password")
+    )
+    assert response.status_code == 401
+    data = response.json()
+    assert data["detail"] == "Incorrect username or password"
+
+
+def test_get_features_with_auth():
+    """特集キーワード一覧取得のテスト（正しい認証情報）"""
+    response = client.get(
+        "/admin/features",
+        auth=(settings.ADMIN_USERNAME, settings.ADMIN_PASSWORD)
+    )
     assert response.status_code == 200
     data = response.json()
     assert data["status"] == "success"

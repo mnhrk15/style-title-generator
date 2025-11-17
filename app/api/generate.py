@@ -9,7 +9,9 @@ import logging
 
 from app.models.request import GenerateRequest
 from app.models.response import GenerateResponse, GenerateResponseData, ErrorResponse
+from app.models.feature import FeatureKeywordListResponse
 from app.services.template_service import TemplateService
+from app.services.feature_service import FeatureKeywordService
 from app.utils.exceptions import GeminiAPIError, ScrapingError
 
 logger = logging.getLogger(__name__)
@@ -110,6 +112,42 @@ async def generate_templates(request: GenerateRequest):
                     "details": str(e)
                 }
             }
+        )
+
+
+@router.get(
+    "/features",
+    response_model=FeatureKeywordListResponse,
+    summary="特集キーワード一覧取得（公開用）",
+    description="有効な特集キーワードを取得します（認証不要）"
+)
+async def get_public_features():
+    """
+    公開用特集キーワード一覧取得エンドポイント
+
+    認証不要で、有効な特集キーワードのみを返します。
+    メイン画面での特集キーワード表示に使用します。
+    """
+    try:
+        service = FeatureKeywordService()
+        all_features = service.get_all()
+
+        # 有効な特集キーワードのみをフィルタ
+        enabled_features = [f for f in all_features if f.enabled]
+
+        return FeatureKeywordListResponse(
+            status="success",
+            data={
+                "features": [f.model_dump() for f in enabled_features],
+                "count": len(enabled_features)
+            }
+        )
+
+    except Exception as e:
+        logger.error(f"Error getting public features: {e}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=str(e)
         )
 
 

@@ -70,11 +70,11 @@ function setupEventListeners() {
  */
 async function loadFeatureKeywords() {
     try {
-        const response = await fetch('/admin/features');
+        const response = await fetch('/api/features');
         const data = await response.json();
 
         if (data.status === 'success') {
-            state.features = data.data.features.filter(f => f.enabled);
+            state.features = data.data.features;
             updateFeatureKeywordsDisplay();
         }
     } catch (error) {

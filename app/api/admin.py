@@ -2,7 +2,7 @@
 管理画面APIエンドポイント
 """
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, HTTPException, status, Depends
 from typing import List
 import logging
 
@@ -14,6 +14,7 @@ from app.models.feature import (
 )
 from app.services.feature_service import FeatureKeywordService
 from app.utils.exceptions import FeatureKeywordNotFoundError
+from app.core.auth import verify_credentials
 
 logger = logging.getLogger(__name__)
 
@@ -26,7 +27,7 @@ router = APIRouter(prefix="/admin", tags=["admin"])
     summary="特集キーワード一覧取得",
     description="全ての特集キーワードを取得します"
 )
-async def get_features():
+async def get_features(username: str = Depends(verify_credentials)):
     """
     特集キーワード一覧取得エンドポイント
     """
@@ -56,7 +57,7 @@ async def get_features():
     summary="特集キーワード詳細取得",
     description="指定されたIDの特集キーワードを取得します"
 )
-async def get_feature(feature_id: str):
+async def get_feature(feature_id: str, username: str = Depends(verify_credentials)):
     """
     特集キーワード詳細取得エンドポイント
     """
@@ -89,7 +90,10 @@ async def get_feature(feature_id: str):
     summary="特集キーワード新規作成",
     description="新しい特集キーワードを作成します"
 )
-async def create_feature(feature_create: FeatureKeywordCreate):
+async def create_feature(
+    feature_create: FeatureKeywordCreate,
+    username: str = Depends(verify_credentials)
+):
     """
     特集キーワード新規作成エンドポイント
     """
@@ -116,7 +120,8 @@ async def create_feature(feature_create: FeatureKeywordCreate):
 )
 async def update_feature(
     feature_id: str,
-    feature_update: FeatureKeywordUpdate
+    feature_update: FeatureKeywordUpdate,
+    username: str = Depends(verify_credentials)
 ):
     """
     特集キーワード更新エンドポイント
@@ -147,7 +152,7 @@ async def update_feature(
     summary="特集キーワード削除",
     description="指定されたIDの特集キーワードを削除します"
 )
-async def delete_feature(feature_id: str):
+async def delete_feature(feature_id: str, username: str = Depends(verify_credentials)):
     """
     特集キーワード削除エンドポイント
     """

@@ -2,7 +2,7 @@
 FastAPIメインアプリケーション
 """
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
@@ -11,6 +11,7 @@ import os
 
 from app.api import generate, admin
 from app.core.config import settings
+from app.core.auth import verify_credentials
 from app.utils.logger import setup_logger
 
 # ロガーのセットアップ
@@ -56,6 +57,20 @@ async def root():
         "message": "ヘアスタイルタイトルジェネレーター API",
         "version": "1.0.0",
         "docs": "/docs"
+    }
+
+
+@app.get("/admin", include_in_schema=False)
+async def admin_page(username: str = Depends(verify_credentials)):
+    """
+    管理画面エンドポイント - admin.htmlを返す（認証必須）
+    """
+    admin_path = os.path.join(static_dir, "admin.html")
+    if os.path.exists(admin_path):
+        return FileResponse(admin_path)
+    return {
+        "message": "管理画面が見つかりません",
+        "error": "admin.html not found"
     }
 
 

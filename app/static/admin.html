@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理画面 - 特集キーワード管理</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            DEFAULT: '#db2777',
+                            hover: '#be185d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#fafafa] text-gray-900">
+    <!-- ヘッダー -->
+    <header class="bg-white border-b border-gray-100">
+        <div class="max-w-6xl mx-auto py-12 px-6 sm:px-8 lg:px-12">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-large text-gray-900 mb-3">
+                        特集キーワード管理
+                    </h1>
+                    <p class="text-small text-gray-600">
+                        Beauty Selection用の特集キーワードを管理します
+                    </p>
+                </div>
+                <a href="/" class="text-medium text-brand hover:text-brand-hover transition-smooth">
+                    ← メイン画面に戻る
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="max-w-6xl mx-auto py-12 px-6 sm:px-8 lg:px-12">
+        <!-- アラート表示エリア -->
+        <div id="alertContainer" class="mb-8"></div>
+
+        <!-- 新規作成ボタン -->
+        <div class="mb-8">
+            <button
+                id="createButton"
+                class="px-6 py-3 bg-brand text-white text-medium font-medium rounded-md hover:bg-brand-hover transition-smooth focus:outline-none focus:ring-2 focus:ring-brand"
+            >
+                + 新規作成
+            </button>
+        </div>
+
+        <!-- ローディング表示 -->
+        <div id="loadingIndicator" class="hidden text-center py-12">
+            <div class="inline-block w-8 h-8 border-4 border-brand border-t-transparent rounded-full animate-spin"></div>
+            <p class="text-small text-gray-600 mt-4">読み込み中...</p>
+        </div>
+
+        <!-- キーワード一覧 -->
+        <div id="featuresContainer" class="space-y-6"></div>
+
+        <!-- データがない場合の表示 -->
+        <div id="emptyState" class="hidden bg-white rounded-lg p-12 text-center shadow-card">
+            <p class="text-medium text-gray-600">
+                特集キーワードがありません。「新規作成」ボタンから追加してください。
+            </p>
+        </div>
+    </main>
+
+    <!-- モーダル: 新規作成/編集 -->
+    <div id="featureModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-8 sm:p-12">
+                <h2 id="modalTitle" class="text-large text-gray-900 mb-8">新規作成</h2>
+
+                <form id="featureForm" class="space-y-6">
+                    <input type="hidden" id="featureId" />
+
+                    <!-- 特集名 -->
+                    <div>
+                        <label for="featureName" class="block text-small font-medium text-gray-900 mb-3">
+                            特集名 <span class="text-red-500">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="featureName"
+                            class="w-full px-4 py-3 border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-brand text-medium transition-smooth bg-white"
+                            placeholder="例: 小顔特集"
+                            required
+                        />
+                    </div>
+
+                    <!-- キーワード -->
+                    <div>
+                        <label for="featureKeyword" class="block text-small font-medium text-gray-900 mb-3">
+                            キーワード <span class="text-red-500">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="featureKeyword"
+                            class="w-full px-4 py-3 border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-brand text-medium transition-smooth bg-white"
+                            placeholder="例: 小顔"
+                            required
+                        />
+                    </div>
+
+                    <!-- 性別 -->
+                    <div>
+                        <label for="featureGender" class="block text-small font-medium text-gray-900 mb-3">
+                            性別 <span class="text-red-500">*</span>
+                        </label>
+                        <select
+                            id="featureGender"
+                            class="w-full px-4 py-3 border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-brand text-medium transition-smooth bg-white"
+                            required
+                        >
+                            <option value="ladies">レディース</option>
+                            <option value="mens">メンズ</option>
+                            <option value="both">両方</option>
+                        </select>
+                    </div>
+
+                    <!-- 条件 -->
+                    <div>
+                        <label for="featureCondition" class="block text-small font-medium text-gray-900 mb-3">
+                            条件 <span class="text-red-500">*</span>
+                        </label>
+                        <textarea
+                            id="featureCondition"
+                            rows="4"
+                            class="w-full px-4 py-3 border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-brand text-medium transition-smooth bg-white"
+                            placeholder="例: スタイル名に『小顔』という文言を入れること。小顔効果を強調する表現を使用すること。"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <!-- 有効/無効 -->
+                    <div class="flex items-center">
+                        <input
+                            type="checkbox"
+                            id="featureEnabled"
+                            class="w-4 h-4 text-brand border-gray-300 rounded focus:ring-2 focus:ring-brand"
+                            checked
+                        />
+                        <label for="featureEnabled" class="ml-3 text-medium text-gray-900">
+                            有効化
+                        </label>
+                    </div>
+
+                    <!-- ボタン -->
+                    <div class="flex gap-4 pt-4">
+                        <button
+                            type="submit"
+                            class="flex-1 px-6 py-3 bg-brand text-white text-medium font-medium rounded-md hover:bg-brand-hover transition-smooth focus:outline-none focus:ring-2 focus:ring-brand"
+                        >
+                            保存
+                        </button>
+                        <button
+                            type="button"
+                            id="cancelButton"
+                            class="flex-1 px-6 py-3 bg-white text-gray-900 text-medium font-medium border border-gray-200 rounded-md hover:bg-gray-50 transition-smooth focus:outline-none focus:ring-2 focus:ring-brand"
+                        >
+                            キャンセル
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- モーダル: 削除確認 -->
+    <div id="deleteModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-md w-full p-8">
+            <h2 class="text-large text-gray-900 mb-4">削除確認</h2>
+            <p class="text-medium text-gray-600 mb-8">
+                この特集キーワードを削除してもよろしいですか？<br>
+                この操作は取り消せません。
+            </p>
+            <div class="flex gap-4">
+                <button
+                    id="confirmDeleteButton"
+                    class="flex-1 px-6 py-3 bg-red-600 text-white text-medium font-medium rounded-md hover:bg-red-700 transition-smooth focus:outline-none focus:ring-2 focus:ring-red-600"
+                >
+                    削除する
+                </button>
+                <button
+                    id="cancelDeleteButton"
+                    class="flex-1 px-6 py-3 bg-white text-gray-900 text-medium font-medium border border-gray-200 rounded-md hover:bg-gray-50 transition-smooth focus:outline-none focus:ring-2 focus:ring-brand"
+                >
+                    キャンセル
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/admin.js"></script>
+</body>
+</html>
