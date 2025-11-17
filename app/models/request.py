@@ -28,8 +28,8 @@ class GenerateRequest(BaseModel):
     count: int = Field(
         20,
         ge=1,
-        le=50,
-        description="生成数（1-50）"
+        le=20,
+        description="生成数（1-20）"
     )
 
     @field_validator('keyword')

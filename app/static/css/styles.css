@@ -141,3 +141,216 @@ textarea {
 .transition-smooth {
     transition: all 0.2s ease;
 }
+
+/* ===== 性別タブスタイル ===== */
+.gender-tab {
+    border: none;
+    cursor: pointer;
+}
+
+.gender-tab:hover {
+    opacity: 0.9;
+}
+
+.gender-tab.active {
+    background-color: #db2777; /* ブランドカラー */
+    color: white;
+}
+
+.gender-tab:not(.active) {
+    background-color: white;
+    color: #1f2937; /* グレー900 */
+}
+
+/* ===== ホバーエフェクト ===== */
+/* ボタンホバー効果 */
+button:not(:disabled):hover {
+    transform: translateY(-1px);
+}
+
+button:not(:disabled):active {
+    transform: translateY(0);
+}
+
+/* カードホバー効果 */
+.card-hover {
+    transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px -4px rgba(0, 0, 0, 0.08), 0 4px 8px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* 特集キーワードボタンホバー */
+.feature-keyword-btn:hover {
+    transform: scale(1.05);
+}
+
+/* コピーボタンホバー */
+.copy-field-btn:hover,
+.copy-card-btn:hover {
+    transform: scale(1.02);
+}
+
+/* エクスポートボタンホバー */
+#copyAllBtn:hover,
+#exportCsvBtn:hover,
+#exportTxtBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== タッチエフェクト（リップル効果） ===== */
+.ripple {
+    position: relative;
+    overflow: hidden;
+}
+
+.ripple-effect {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.6);
+    transform: scale(0);
+    animation: ripple-animation 0.6s ease-out;
+    pointer-events: none;
+}
+
+@keyframes ripple-animation {
+    to {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+/* ===== トーストアニメーション ===== */
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideOutRight {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+
+.toast-enter {
+    animation: slideInRight 0.3s ease-out;
+}
+
+.toast-exit {
+    animation: slideOutRight 0.3s ease-in;
+}
+
+/* ===== カードステージングアニメーション ===== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-stagger {
+    animation: fadeInUp 0.4s ease-out forwards;
+    opacity: 0;
+}
+
+/* ステージング遅延（最大6枚まで） */
+.fade-in-stagger:nth-child(1) { animation-delay: 0s; }
+.fade-in-stagger:nth-child(2) { animation-delay: 0.1s; }
+.fade-in-stagger:nth-child(3) { animation-delay: 0.2s; }
+.fade-in-stagger:nth-child(4) { animation-delay: 0.3s; }
+.fade-in-stagger:nth-child(5) { animation-delay: 0.4s; }
+.fade-in-stagger:nth-child(6) { animation-delay: 0.5s; }
+
+/* ===== ボタン送信時のアニメーション ===== */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(0.95);
+    }
+}
+
+.btn-loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.btn-loading::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin-top: -10px;
+    margin-left: -10px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+/* ===== プログレスバーアニメーション ===== */
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+.progress-shimmer {
+    background: linear-gradient(
+        90deg,
+        #db2777 0%,
+        #f472b6 50%,
+        #db2777 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+/* ===== フォーカスリング（アクセシビリティ強化） ===== */
+.focus-ring {
+    transition: box-shadow 0.2s ease;
+}
+
+.focus-ring:focus-visible {
+    box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.3);
+}
+
+/* ===== スケールアニメーション ===== */
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.scale-in {
+    animation: scaleIn 0.2s ease-out;
+}

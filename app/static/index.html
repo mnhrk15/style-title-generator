@@ -38,12 +38,34 @@
     <main class="max-w-5xl mx-auto py-12 px-6 sm:px-8 lg:px-12">
         <!-- 入力フォーム -->
         <div class="bg-white rounded-lg p-8 sm:p-12 mb-16 shadow-card">
-            <h2 class="text-xl font-semibold mb-8 text-gray-900">生成設定</h2>
-
-            <!-- 特集キーワードボタン -->
-            <div id="featureKeywords" class="mb-8"></div>
-
             <form id="generateForm" class="space-y-8">
+                <!-- 性別選択タブ -->
+                <div role="group" aria-label="性別選択">
+                    <div class="flex gap-0 border border-gray-200 rounded-md overflow-hidden">
+                        <button
+                            type="button"
+                            id="ladiesTab"
+                            class="gender-tab flex-1 py-3 px-6 text-medium font-medium transition-smooth bg-brand text-white"
+                            data-gender="ladies"
+                            aria-pressed="true"
+                            aria-label="レディースを選択"
+                        >
+                            レディース
+                        </button>
+                        <button
+                            type="button"
+                            id="mensTab"
+                            class="gender-tab flex-1 py-3 px-6 text-medium font-medium transition-smooth bg-white text-gray-900"
+                            data-gender="mens"
+                            aria-pressed="false"
+                            aria-label="メンズを選択"
+                        >
+                            メンズ
+                        </button>
+                    </div>
+                    <input type="hidden" id="gender" name="gender" value="ladies" />
+                </div>
+
                 <!-- キーワード入力 -->
                 <div>
                     <label for="keyword" class="block text-small font-medium text-gray-900 mb-3">
@@ -59,34 +81,17 @@
                     />
                 </div>
 
-                <!-- 性別選択 -->
-                <div>
-                    <label class="block text-small font-medium text-gray-900 mb-3">
-                        性別 <span class="text-red-500">*</span>
-                    </label>
-                    <div class="flex gap-6">
-                        <label class="inline-flex items-center cursor-pointer">
-                            <input type="radio" name="gender" value="ladies" checked class="w-4 h-4 text-brand border-gray-300 focus:ring-brand" />
-                            <span class="ml-3 text-medium text-gray-900">レディース</span>
-                        </label>
-                        <label class="inline-flex items-center cursor-pointer">
-                            <input type="radio" name="gender" value="mens" class="w-4 h-4 text-brand border-gray-300 focus:ring-brand" />
-                            <span class="ml-3 text-medium text-gray-900">メンズ</span>
-                        </label>
-                    </div>
-                </div>
-
                 <!-- 季節選択 -->
                 <div>
                     <label for="season" class="block text-small font-medium text-gray-900 mb-3">
-                        季節（オプション）
+                        季節
                     </label>
                     <select
                         id="season"
                         name="season"
                         class="w-full px-4 py-3 border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-brand text-medium transition-smooth bg-white"
                     >
-                        <option value="">指定なし</option>
+                        <option value="">季節を選択しない</option>
                         <option value="spring">春</option>
                         <option value="rainy">梅雨</option>
                         <option value="summer">夏</option>
@@ -106,32 +111,39 @@
                         id="count"
                         name="count"
                         min="1"
-                        max="50"
+                        max="20"
                         value="20"
                         class="w-full px-4 py-3 border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-brand text-medium transition-smooth bg-white"
                     />
-                    <p class="mt-2 text-caption text-gray-500">1〜50件まで指定可能</p>
+                    <p class="mt-2 text-caption text-gray-500">1〜20件まで指定可能</p>
                 </div>
 
                 <!-- 生成ボタン -->
                 <button
                     type="submit"
                     id="generateBtn"
-                    class="w-full bg-brand text-white py-4 px-6 rounded-md hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-brand transition-smooth font-semibold text-medium"
+                    class="w-full bg-brand text-white py-4 px-6 rounded-md hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-brand transition-smooth font-semibold text-medium ripple"
+                    aria-label="テンプレートを生成"
                 >
-                    生成開始
+                    生成
                 </button>
             </form>
+
+            <!-- 特集キーワード -->
+            <div id="featureKeywordsSection" class="mt-12">
+                <h3 class="text-small font-medium text-gray-900 mb-4">今月の特集キーワード</h3>
+                <div id="featureKeywords"></div>
+            </div>
         </div>
 
         <!-- ローディング -->
-        <div id="loading" class="hidden bg-white rounded-lg p-12 mb-16 shadow-card">
+        <div id="loading" class="hidden bg-white rounded-lg p-12 mb-16 shadow-card" role="status" aria-live="polite">
             <div class="flex flex-col items-center justify-center py-8">
-                <div class="animate-spin rounded-full h-16 w-16 border-b-2 border-brand mb-6"></div>
+                <div class="animate-spin rounded-full h-16 w-16 border-b-2 border-brand mb-6" aria-hidden="true"></div>
                 <p id="loadingStatus" class="text-center text-gray-600 text-medium font-medium mb-6"></p>
                 <div class="w-full max-w-md">
                     <div class="bg-gray-100 rounded-full h-2">
-                        <div id="progressBar" class="bg-brand h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        <div id="progressBar" class="bg-brand h-2 rounded-full transition-all duration-300" style="width: 0%" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
                     </div>
                 </div>
             </div>
@@ -141,13 +153,13 @@
         <div id="results" class="hidden">
             <!-- エクスポートボタン -->
             <div class="mb-8 flex flex-wrap gap-3">
-                <button id="copyAllBtn" class="px-5 py-3 bg-gray-100 text-gray-900 rounded-md hover:bg-gray-200 transition-smooth text-small font-medium">
+                <button id="copyAllBtn" class="ripple px-5 py-3 bg-gray-100 text-gray-900 rounded-md hover:bg-gray-200 transition-smooth text-small font-medium" aria-label="すべてのテンプレートをコピー">
                     全件コピー
                 </button>
-                <button id="exportCsvBtn" class="px-5 py-3 bg-gray-100 text-gray-900 rounded-md hover:bg-gray-200 transition-smooth text-small font-medium">
+                <button id="exportCsvBtn" class="ripple px-5 py-3 bg-gray-100 text-gray-900 rounded-md hover:bg-gray-200 transition-smooth text-small font-medium" aria-label="CSV形式でエクスポート">
                     CSV出力
                 </button>
-                <button id="exportTxtBtn" class="px-5 py-3 bg-gray-100 text-gray-900 rounded-md hover:bg-gray-200 transition-smooth text-small font-medium">
+                <button id="exportTxtBtn" class="ripple px-5 py-3 bg-gray-100 text-gray-900 rounded-md hover:bg-gray-200 transition-smooth text-small font-medium" aria-label="TXT形式でエクスポート">
                     TXT出力
                 </button>
             </div>

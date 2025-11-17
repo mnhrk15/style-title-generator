@@ -47,7 +47,7 @@ class Settings(BaseSettings):
     GEMINI_TEMPERATURE: float = 1.0
     GEMINI_TOP_P: float = 0.95
     GEMINI_TOP_K: int = 40
-    GEMINI_MAX_OUTPUT_TOKENS: int = 8192
+    GEMINI_MAX_OUTPUT_TOKENS: int = 32768  # 20件のテンプレート生成に十分な容量
     GEMINI_THINKING_BUDGET: int = 0  # 高速化設定
 
     model_config = {
