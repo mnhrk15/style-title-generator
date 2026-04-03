@@ -6,7 +6,7 @@ from typing import List, Optional
 import logging
 
 from app.models.feature import FeatureKeyword
-from app.core.config import SEASON_KEYWORDS
+from app.core.config import SEASON_KEYWORDS, PV_KEYWORDS
 
 logger = logging.getLogger(__name__)
 
@@ -62,19 +62,17 @@ class PromptBuilder:
         # 出力形式
         output_format = self._build_output_format()
 
-        # 統合
-        prompt = f"""{persona}
+        # PVキーワード指示
+        pv_section = self._build_pv_keywords_section(keyword, count)
 
-{task}
+        # 統合（空セクションを除外）
+        sections = [
+            persona, task, pv_section, dynamic_instructions,
+            reference_data, guidelines, output_format
+        ]
+        sections = [s for s in sections if s]
+        prompt = "\n\n".join(sections) + "\n"
 
-{dynamic_instructions}
-
-{reference_data}
-
-{guidelines}
-
-{output_format}
-"""
         logger.debug(f"Prompt built: {len(prompt)} characters")
         return prompt
 
@@ -260,3 +258,80 @@ class PromptBuilder:
 - 各オブジェクトは `,` で区切ってください
 - 最後のオブジェクトの後に `,` を付けないでください
 - 純粋なJSONのみを出力してください"""
+
+    def _calculate_pv_distribution(
+        self, count: int, pv_keywords: list[str]
+    ) -> list[tuple[str, int]]:
+        """
+        PVキーワードの配分を計算
+
+        基準: count=20のとき各2件（合計10件 = 50%）
+        count未満の場合は比率で按分
+
+        Args:
+            count: 生成件数
+            pv_keywords: PVキーワードリスト
+
+        Returns:
+            (キーワード, 件数) のリスト（件数0は除外）
+        """
+        if not pv_keywords:
+            return []
+
+        total_pv = count // 2
+        if total_pv == 0:
+            return []
+
+        num_keywords = len(pv_keywords)
+        per_keyword = total_pv // num_keywords
+        remainder = total_pv % num_keywords
+
+        distribution = []
+        for i, kw in enumerate(pv_keywords):
+            kw_count = per_keyword + (1 if i < remainder else 0)
+            if kw_count > 0:
+                distribution.append((kw, kw_count))
+
+        return distribution
+
+    def _build_pv_keywords_section(self, keyword: str, count: int) -> str:
+        """
+        PVキーワード指示セクションを構築
+
+        Args:
+            keyword: ユーザー入力キーワード
+            count: 生成件数
+
+        Returns:
+            プロンプトセクション文字列（配分なしの場合は空文字列）
+        """
+        distribution = self._calculate_pv_distribution(count, PV_KEYWORDS)
+
+        if not distribution:
+            return ""
+
+        distribution_lines = []
+        for pv_kw, pv_count in distribution:
+            distribution_lines.append(
+                f"- 「{pv_kw}」をタイトルに含むテンプレート: {pv_count}件"
+            )
+
+        distribution_text = "\n".join(distribution_lines)
+        total_pv = sum(c for _, c in distribution)
+        remaining = count - total_pv
+
+        return f"""## 【PVキーワード指定】
+
+生成する{count}件のうち、以下のPVキーワードを「タイトル」に必ず含めてください。
+ユーザーキーワード「{keyword}」と併用し、両方をタイトルに盛り込んでください。
+
+{distribution_text}
+- PVキーワードなし（「{keyword}」のみ）: {remaining}件
+
+**例**: ユーザーキーワード「{keyword}」+ PVキーワード「ブリーチなしカラー」の場合
+→ 「◎{keyword}×ブリーチなしカラー◎20代30代×韓国風」
+
+**注意**:
+- PVキーワードは「タイトル」のみに含めてください（メニュー・コメント・ハッシュタグは自由）
+- PVキーワードも「5つ以上のキーワード」ルールの1つとしてカウントされます
+- 各PVキーワードの指定件数を正確に守ってください"""
